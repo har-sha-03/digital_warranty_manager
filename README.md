@@ -105,25 +105,35 @@ Open http://localhost:5173
 
 ## Screenshots
 
-**Registration**
+### 1. Registration
 
-![Registration](docs/screenshots/01_registration.jpeg)
+New users create an account with name, email, and password. The password rule (at least 8 characters, with a letter and a number) is shown under the field.
 
-**Login**
+<!-- drag 01_registration.jpeg here -->
 
-![Login](docs/screenshots/02_login.jpeg)
+### 2. Login
 
-**Add Product**
+Registered users log in with email and password.
 
-![Add Product](docs/screenshots/03_add_product.jpeg)
+<!-- drag 02_login.jpeg here -->
 
-**Expiring Soon**
+### 3. Add Product
 
-![Expiring Soon](docs/screenshots/04_expiring_soon.jpeg)
+Enter product details, purchase date, warranty duration, price, store, serial number, and upload the bill and warranty document. The warranty expiry date is calculated automatically.
 
-**Dashboard**
+<!-- drag 03_add_product.jpeg here -->
 
-![Dashboard](docs/screenshots/05_dashboard.jpeg)
+### 4. Expiring Soon
+
+Lists warranties ending within the next 30 days, with expiry date, days remaining, and status.
+
+<!-- drag 04_expiring_soon.jpeg here -->
+
+### 5. Dashboard
+
+Shows total, active, expiring, and expired warranties, upcoming expirations, recently added products, status overview, and category summary.
+
+<!-- drag 05_dashboard.jpeg here -->
 
 ## Testing
 
