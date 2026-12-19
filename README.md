@@ -2,7 +2,7 @@
 
 A secure MERN web application to store products, warranty durations, purchase documents, and expiry information in one account-based system.
 
-**Developer:** Your Name | Institution / Course | GitHub or LinkedIn link
+**Developer:** Harshavarthini P
 
 ## Problem Statement
 
@@ -35,17 +35,31 @@ Warranty details are often scattered across paper bills, emails, and phone galle
 
 ## Architecture
 
-```text
-React Frontend
-      |  Axios + HTTP-only cookie
-      v
-Express REST API
-      +--> MongoDB (Mongoose)
-      +--> Cloudinary / local uploads
-```
+## System Architecture
 
-Backend folders: `config`, `controllers`, `models`, `routes`, `middleware`, `utils`, `tests`.
-Frontend folders: `components`, `context`, `pages`, `services`, `styles`, `utils`.
+The application follows the MERN stack architecture.
+
+```text
+                USER
+                  |
+                  v
+          React Frontend
+                  |
+                  |
+          Axios HTTP Requests
+                  |
+                  v
+          Express REST API
+                  |
+          JWT Authentication
+                  |
+          -------------------
+          |                 |
+          v                 v
+       MongoDB         File Storage
+      (Mongoose)       (Cloudinary /
+                        Local Disk)
+```
 
 ## Database Design
 
@@ -97,11 +111,51 @@ NODE_ENV=development
 
 ## Running the Application
 
+### Before you start
+
+Make sure MongoDB is running and that `server/.env` has your `MONGO_URI` and `JWT_SECRET` set.
+
+### Option A: Run everything with one command
+
+From the `digital-warranty-manager` folder:
+
 ```bash
 npm run dev
 ```
 
-Open http://localhost:5173
+This starts the API and the web app together.
+
+### Option B: Run backend and frontend separately
+
+Open two terminals.
+
+**Terminal 1: API server**
+
+```bash
+cd digital-warranty-manager/server
+npm run dev
+```
+
+The API runs on `http://localhost:5000`.
+
+**Terminal 2: React client**
+
+```bash
+cd digital-warranty-manager/client
+npm run dev
+```
+
+The app opens on `http://localhost:5173`.
+
+### Check that it works
+
+| Check | How |
+|---|---|
+| API is up | Visit `http://localhost:5000/api/health` |
+| App is up | Visit `http://localhost:5173` and register a new account |
+| Tests pass | Run `npm test` inside the `server` folder |
+
+> Keep your `.env` file private and use a strong, unique `JWT_SECRET` in production.
 
 ## Screenshots
 
@@ -109,31 +163,35 @@ Open http://localhost:5173
 
 New users create an account with name, email, and password. The password rule (at least 8 characters, with a letter and a number) is shown under the field.
 
-<!-- drag 01_registration.jpeg here -->
+<img width="1794" height="889" alt="Screenshot_19-12-2026_151937_localhost" src="https://github.com/user-attachments/assets/a82df37f-838a-4bac-9aa9-b7964ccaa748" />
 
 ### 2. Login
 
 Registered users log in with email and password.
 
-<!-- drag 02_login.jpeg here -->
+<img width="1906" height="948" alt="Screenshot_19-12-2026_15214_localhost" src="https://github.com/user-attachments/assets/f9c53abf-df22-44b0-a7a8-1c84135b6ed9" />
+
 
 ### 3. Add Product
 
 Enter product details, purchase date, warranty duration, price, store, serial number, and upload the bill and warranty document. The warranty expiry date is calculated automatically.
 
-<!-- drag 03_add_product.jpeg here -->
+<img width="1794" height="1009" alt="Screenshot_19-12-2026_153851_localhost" src="https://github.com/user-attachments/assets/3caeb49f-0222-4adc-96ad-dfe3d77cb7d6" />
+
 
 ### 4. Expiring Soon
 
 Lists warranties ending within the next 30 days, with expiry date, days remaining, and status.
 
-<!-- drag 04_expiring_soon.jpeg here -->
+<img width="1794" height="889" alt="Screenshot_19-12-2026_153953_localhost" src="https://github.com/user-attachments/assets/4e933e17-d5b6-4d01-af41-d2f26204700e" />
+
 
 ### 5. Dashboard
 
 Shows total, active, expiring, and expired warranties, upcoming expirations, recently added products, status overview, and category summary.
 
-<!-- drag 05_dashboard.jpeg here -->
+<img width="1794" height="889" alt="Screenshot_19-12-2026_154127_localhost" src="https://github.com/user-attachments/assets/9a9dc88d-22f0-4973-8643-42c580d45056" />
+
 
 ## Testing
 
