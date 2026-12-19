@@ -33,8 +33,6 @@ Warranty details are often scattered across paper bills, emails, and phone galle
 | File Storage | Cloudinary or local disk |
 | Deployment | MongoDB Atlas, Render, Vercel |
 
-## Architecture
-
 ## System Architecture
 
 The application follows the MERN stack architecture.
